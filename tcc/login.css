@@ -1,0 +1,127 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #ffffff; /* Fundo Branco do Figma */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background: #000000; /* Preto suave idêntico ao rodapé da loja */
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    text-decoration: none;
+    color: white;
+    font-style: italic; /* Toque elegante da sua logo */
+}
+
+.container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    background: #aed9cd;
+    width: 400px;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.05); /* Sombra mais suave igual aos cards */
+    border: 1px solid #e5e5e5; /* Bordinha leve para destacar no fundo branco */
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.login-box p {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #666;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #1a1a1a;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: .3s;
+}
+
+input:focus {
+    border-color: #d5a353; /* Borda ao focar com o Laranja/Dourado do Figma */
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    background: black; /* Botão principal totalmente Preto */
+    color: #999999;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #d4af37; /* Efeito Hover com o Laranja/Dourado do Figma */
+}
+
+.links {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.links a {
+    text-decoration: none;
+    color: #1a1a1a;
+    font-weight: bold;
+}
+
+.links a:hover {
+    color: #d5a353; /* Links mudam para o Verde-Menta ao passar o mouse */
+}
+
+#mensagem {
+    margin-top: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.erro {
+    color: red;
+}
+
+.sucesso {
+    color: #d5a353; /* Mensagem de sucesso na cor dourada da marca */
+}
+
+@media(max-width: 500px) {
+    .login-box {
+        width: 100%;
+    }
+}

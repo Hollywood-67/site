@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seu Carrinho | Única Semijoias</title>
+    <link rel="stylesheet" href="./carrinho.css">
+    <style>
+        /* Estilos rápidos específicos para a página do carrinho ficar linda */
+        .carrinho-main { max-width: 800px; margin: 3rem auto; padding: 0 2rem; }
+        .item-carrinho { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 1rem; margin-bottom: 1rem; border: 1px solid #e5e5e5; border-radius: 6px; }
+        .item-carrinho img { width: 70px; height: 70px; object-fit: cover; border-radius: 4px; }
+        .item-info { flex: 1; margin-left: 1rem; }
+        .item-info h4 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+        .item-info p { color: #666; font-size: 0.9rem; }
+        .btn-remover { background: #ff4a4a; color: #fff; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+        .carrinho-total { text-align: right; margin-top: 2rem; font-size: 1.4rem; font-weight: bold; border-top: 2px solid #1a1a1a; padding-top: 1rem; }
+        .btn-finalizar { display: block; width: 100%; text-align: center; background: #1a1a1a; color: #fff; padding: 1rem; margin-top: 1rem; font-weight: bold; text-transform: uppercase; border-radius: 4px; }
+        .btn-finalizar:hover { background: #d4af37; color: #1a1a1a; }
+        .btn-limpar { background: none; border: none; color: #666; text-decoration: underline; cursor: pointer; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <a href="./index.html" class="logo"><h1>Única Semijoias</h1></a>
+            <a href="./index.html" style="font-weight: 600; text-decoration: none;">← Voltar à Loja</a>
+        </div>
+    </header>
+
+    <main class="carrinho-main">
+        <h2>Seu Carrinho de Compras</h2>
+        <button class="btn-limpar" id="limpar-carrinho">Limpar carrinho</button>
+        
+        <div id="lista-carrinho"></div>
+
+        <div class="carrinho-total" id="total-container">
+            Total: R$ 0,00
+        </div>
+
+        <a href="#" class="btn-finalizar" id="finalizar-compra">Finalizar Pedido</a>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const listaContainer = document.getElementById("lista-carrinho");
+            const totalContainer = document.getElementById("total-container");
+            const btnLimpar = document.getElementById("limpar-carrinho");
+
+            function renderizarCarrinho() {
+                // Puxa os itens salvos pelo index.html
+                const itens = JSON.parse(localStorage.getItem("itensCarrinho")) || [];
+                listaContainer.innerHTML = "";
+
+                if (itens.length === 0) {
+                    listaContainer.innerHTML = "<p style='text-align:center; padding: 2rem 0; color:#666;'>Seu carrinho está vazio no momento.</p>";
+                    totalContainer.innerText = "Total: R$ 0,00";
+                    return;
+                }
+
+                let precoTotalGeral = 0;
+
+                itens.forEach((item, posicao) => {
+                    const subtotalItem = item.preco * item.quantidade;
+                    precoTotalGeral += subtotalItem;
+
+                    // Cria o bloco HTML do produto dinamicamente com os dados reais
+                    listaContainer.innerHTML += `
+                        <div class="item-carrinho">
+                            <img src="${item.imagem}" alt="${item.nome}">
+                            <div class="item-info">
+                                <h4>${item.nome}</h4>
+                                <p>Preço unitário: ${item.precoFormatado}</p>
+                                <p>Quantidade: <strong>${item.quantidade}x</strong></p>
+                            </div>
+                            <div style="text-align: right; margin-right: 1.5rem;">
+                                <p style="font-weight: bold;">R$ ${subtotalItem.toFixed(2).replace(".", ",")}</p>
+                            </div>
+                            <button class="btn-remover" data-index="${posicao}">Remover</button>
+                        </div>
+                    `;
+                });
+
+                // Atualiza o valor total acumulado na tela
+                totalContainer.innerText = `Total: R$ ${precoTotalGeral.toFixed(2).replace(".", ",")}`;
+
+                // Configura os botões de exclusão individual
+                document.querySelectorAll(".btn-remover").forEach(botao => {
+                    botao.addEventListener("click", (e) => {
+                        const indexRemover = e.target.getAttribute("data-index");
+                        let carrinhoAtual = JSON.parse(localStorage.getItem("itensCarrinho"));
+                        
+                        carrinhoAtual.splice(indexRemover, 1); // Remove do array
+                        localStorage.setItem("itensCarrinho", JSON.stringify(carrinhoAtual));
+                        renderizarCarrinho(); // Recarrega a tela atualizada
+                    });
+                });
+            }
+
+            // Ação de Limpar Todo o Carrinho
+            btnLimpar.addEventListener("click", () => {
+                localStorage.removeItem("itensCarrinho");
+                renderizarCarrinho();
+            });
+
+            // Inicializa a renderização dos dados ao abrir a página
+            renderizarCarrinho();
+        });
+    </script>
+</body>
+</html>
